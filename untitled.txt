@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>lemoré — عطور Latafa</title>
+  <style>
+/* CSS مضمن - baby blue × white */
+:root{
+  --baby: #cdefff;
+  --accent: #8fd3ff;
+  --dark: #0f2133;
+  --muted: #6b7280;
+  --white: #ffffff;
+  --card-shadow: 0 6px 18px rgba(15,33,51,0.06);
+}
+*{box-sizing:border-box;font-family:system-ui,Segoe UI,Arial,Helvetica,sans-serif}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--white),#f7fbff);color:var(--dark);}
+.container{max-width:1100px;margin:0 auto;padding:20px;}
+.site-header{background:var(--white);border-bottom:1px solid rgba(15,33,51,0.04);position:sticky;top:0;z-index:50}
+.header-inner{display:flex;align-items:center;gap:20px;justify-content:space-between;}
+.logo{font-weight:800;font-size:26px;color:var(--dark);letter-spacing:0.6px}
+.nav a{margin-inline:10px;text-decoration:none;color:var(--dark);opacity:0.85}
+.nav a:hover{opacity:1;text-decoration:underline}
+.actions .btn{margin-left:8px}
+.hero{display:flex;gap:20px;align-items:center;padding:28px 0}
+.hero-text h1{font-size:34px;margin:0 0 8px}
+.lead{color:var(--muted);margin-bottom:12px}
+.hero-cta .btn{margin-inline-start:10px}
+.hero-image img{width:100%;max-width:520px;border-radius:14px;box-shadow:var(--card-shadow)}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid rgba(15,33,51,0.06);background:var(--white);cursor:pointer}
+.btn.primary{background:var(--baby);border-color:var(--accent);font-weight:600}
+.products{padding:18px 0}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:var(--white);padding:12px;border-radius:12px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:8px;transition:transform .14s}
+.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+.card .meta{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:700;color:var(--dark)}
+.about, .contact{background:var(--white);border-radius:12px;padding:16px;margin:12px 0;box-shadow:var(--card-shadow)}
+.cart-drawer{position:fixed;left:16px;top:80px;width:320px;max-width:90%;background:var(--white);border-radius:12px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,0.08);display:none;z-index:100}
+.cart-head{display:flex;justify-content:space-between;align-items:center}
+.cart-items{max-height:340px;overflow:auto;margin-top:10px}
+.cart-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(15,33,51,0.04)}
+.cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.cart-footer{margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-content{background:var(--white);padding:18px;border-radius:12px;max-width:480px;width:100%}
+.order-form input, .order-form textarea, .contact-form input, .contact-form textarea{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(15,33,51,0.06);margin-bottom:8px}
+.site-footer{padding:18px 0;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid rgba(15,33,51,0.04)}
+@media(max-width:800px){
+  .hero{flex-direction:column-reverse;text-align:center}
+  .nav{display:none}
+  .header-inner{padding:8px}
+  .cart-drawer{left:8px;right:8px;width:auto}
+}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">lemoré</div>
+      <nav class="nav">
+        <a href="#home">الرئيسية</a>
+        <a href="#products">المنتجات</a>
+        <a href="#about">عن ليمورé</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+      <div class="actions">
+        <button id="open-cart" class="btn">سلة (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>لمسة فاخرة — عطور Lemoré</h1>
+        <p class="lead">مجموعة مختارة من نفحات Latafa — أنيقة، فاخرة، تدوم.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#products">تسوق الآن</a>
+          <button class="btn" id="quick-order">اطلب سريع</button>
+        </div>
+        <div class="grid" style="display:flex;gap:8px;margin-top:12px">
+          <div class="card" style="padding:8px;display:inline-block">توصيل سريع</div>
+          <div class="card" style="padding:8px;display:inline-block">تغليف هدايا</div>
+          <div class="card" style="padding:8px;display:inline-block">استرجاع 7 أيام</div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://via.placeholder.com/520x360/CCE8FF/ffffff?text=Lemor%C3%A9" alt="Lemoré" />
+      </div>
+    </section>
+
+    <section id="products" class="products">
+      <h2>منتجات مختارة — Latafa</h2>
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <section id="about" class="about">
+      <h3>عن ليمورé</h3>
+      <p>ليمورé علامة تهتم باختيار نفحاتٍ شرقية وعالمية من أجود المكونات. العرض هنا لأغراض العرض — يمكن تعديل الصور والأسعار بسهولة.</p>
+    </section>
+
+    <section id="contact" class="contact">
+      <h3>تواصل معنا</h3>
+      <p>للطلبات والاستفسارات: ارسل لنا رسالة عبر أي تطبيق تفضله.</p>
+      <form id="contact-form" class="contact-form">
+        <input placeholder="اسمك" name="name" />
+        <input placeholder="رقم الهاتف" name="phone" />
+        <textarea placeholder="رسالتك" name="message"></textarea>
+        <button class="btn primary" type="submit">أرسل</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-head">
+      <h4>سلتك</h4>
+      <button id="close-cart" class="btn">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total">المجموع: <span id="cart-total">0</span> ج.م</div>
+      <div class="cart-actions">
+        <button id="clear-cart" class="btn">افرغ السلة</button>
+        <button id="checkout" class="btn primary">إتمام الطلب</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Order modal -->
+  <div id="order-modal" class="modal">
+    <div class="modal-content">
+      <h4>بيانات الطلب</h4>
+      <form id="order-form" class="order-form">
+        <input name="name" placeholder="الاسم" required />
+        <input name="phone" placeholder="رقم الهاتف" required />
+        <input name="address" placeholder="العنوان" required />
+        <textarea name="notes" placeholder="ملاحظات (اختياري)"></textarea>
+        <div class="modal-actions">
+          <button type="button" id="close-order" class="btn">الغاء</button>
+          <button type="submit" class="btn primary">تأكيد الطلب</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <span id="year"></span> lemoré</div>
+      <div class="small">تصميم عرضي لواجهة منتجات — صور Placeholder</div>
+    </div>
+  </footer>
+
+  <script>
+const products = [
+  { id:1, name:'Latafa Raghba', desc:'نبض الفانيليا والكراميل — دافئ وفواح', price: 420, img:'https://via.placeholder.com/400x400/ffdfe8/000000?text=Raghba' },
+  { id:2, name:'Latafa Fakhar', desc:'مزيج شرقي من العود والمسك — فاخر', price: 550, img:'https://via.placeholder.com/400x400/fff0d1/000000?text=Fakhar' },
+  { id:3, name:'Latafa Asad', desc:'خشبي غني بلمسات العنبر — رجولي وعميق', price: 480, img:'https://via.placeholder.com/400x400/dfeeff/000000?text=Asad' },
+  { id:4, name:'Latafa Opulent Oud', desc:'عود مركّز وفاخر لليالي الخاصة', price: 760, img:'https://via.placeholder.com/400x400/e6f7ff/000000?text=Opulent+Oud' },
+  { id:5, name:'Latafa Ajmal', desc:'مزيج زهري مع القليل من الحلاوة — أنثوي وأنيق', price: 390, img:'https://via.placeholder.com/400x400/ffdfe6/000000?text=Ajmal' },
+  { id:6, name:'Latafa Velvet', desc:'مسك حريري ونفحات زهرية لطيفة', price: 430, img:'https://via.placeholder.com/400x400/efeaff/000000?text=Velvet' },
+  { id:7, name:'Latafa Amber', desc:'عنبر دافئ مع لمسة صندل — ذا طابع شرقي', price: 450, img:'https://via.placeholder.com/400x400/fff6e6/000000?text=Amber' },
+  { id:8, name:'Latafa Citrus', desc:'انتعاش الحمضيات — صباحي وخفيف', price: 320, img:'https://via.placeholder.com/400x400/dff7ef/000000?text=Citrus' },
+  { id:9, name:'Latafa Rose', desc:'ورد ناضج ولمسات مسك — رومانسي', price: 410, img:'https://via.placeholder.com/400x400/ffe6f2/000000?text=Rose' },
+  { id:10, name:'Latafa Oud Gold', desc:'عود غني مع توازن توابل لطيف', price: 720, img:'https://via.placeholder.com/400x400/f0f7ff/000000?text=Oud+Gold' },
+  { id:11, name:'Latafa Musk', desc:'مسك ناعم ونظيف — مناسب يوميًا', price: 300, img:'https://via.placeholder.com/400x400/fff0f0/000000?text=Musk' },
+  { id:12, name:'Latafa Night', desc:'تركيبة ليلية كثيفة وفاخرة', price: 600, img:'https://via.placeholder.com/400x400/e8f0ff/000000?text=Night' }
+];
+
+const productsGrid = document.getElementById('products-grid');
+const cartCount = document.getElementById('cart-count');
+const openCartBtn = document.getElementById('open-cart');
+const cartDrawer = document.getElementById('cart-drawer');
+const closeCartBtn = document.getElementById('close-cart');
+const cartItemsEl = document.getElementById('cart-items');
+const cartTotalEl = document.getElementById('cart-total');
+const clearCartBtn = document.getElementById('clear-cart');
+const checkoutBtn = document.getElementById('checkout');
+const orderModal = document.getElementById('order-modal');
+const closeOrderBtn = document.getElementById('close-order');
+const orderForm = document.getElementById('order-form');
+const yearEl = document.getElementById('year');
+const quickOrder = document.getElementById('quick-order');
+
+let cart = [];
+
+yearEl.textContent = new Date().getFullYear();
+renderProducts();
+updateCartUI();
+
+function renderProducts(){
+  products.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.name}" />
+      <div class="meta">
+        <div>
+          <div class="title">${p.name}</div>
+          <div class="desc">${p.desc}</div>
+        </div>
+        <div class="price">${p.price} ج.م</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn" data-action="add" data-id="${p.id}">أضف للسلة</button>
+        <button class="btn primary" data-action="buy" data-id="${p.id}">اطلب الآن</button>
+      </div>
+    `;
+    productsGrid.appendChild(card);
+  });
+  productsGrid.addEventListener('click', (e)=>{
+    const btn = e.target.closest('button');
+    if(!btn) return;
+    const id = Number(btn.dataset.id);
+    const action = btn.dataset.action;
+    const product = products.find(x=>x.id===id);
+    if(action==='add') addToCart(product);
+    if(action==='buy'){ addToCart(product); openOrder(); }
+  });
+}
+
+function addToCart(product){
+  const found = cart.find(i=>i.id===product.id);
+  if(found) found.qty += 1;
+  else cart.push({...product, qty:1});
+  updateCartUI();
+}
+
+function updateCartUI(){
+  cartCount.textContent = cart.reduce((s,i)=>s+i.qty,0);
+  cartItemsEl.innerHTML = '';
+  if(cart.length===0) cartItemsEl.innerHTML = '<div class="muted">السلة فارغة</div>';
+  else{
+    cart.forEach(item=>{
+      const el = document.createElement('div');
+      el.className = 'cart-item';
+      el.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" />
+        <div style="flex:1">
+          <div style="font-weight:600">${item.name}</div>
+          <div class="muted">${item.desc}</div>
+          <div style="margin-top:6px">كمية: <strong>${item.qty}</strong></div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-weight:700">${item.price} ج.م</div>
+          <div style="margin-top:6px;display:flex;flex-direction:column;gap:6px">
+            <button class="btn" data-action="inc" data-id="${item.id}">+</button>
+            <button class="btn" data-action="dec" data-id="${item.id}">-</button>
+            <button class="btn" data-action="remove" data-id="${item.id}">حذف</button>
+          </div>
+        </div>
+      `;
+      cartItemsEl.appendChild(el);
+    });
+  }
+  cartTotalEl.textContent = cart.reduce((s,i)=>s+i.price*i.qty,0);
+}
+
+cartDrawer.style.display = 'none';
+openCartBtn.addEventListener('click', ()=>{ cartDrawer.style.display = 'block'; });
+closeCartBtn.addEventListener('click', ()=>{ cartDrawer.style.display = 'none'; });
+cartItemsEl.addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  const id = Number(btn.dataset.id);
+  const action = btn.dataset.action;
+  const idx = cart.findIndex(i=>i.id===id);
+  if(idx===-1) return;
+  if(action==='inc') cart[idx].qty += 1;
+  if(action==='dec') cart[idx].qty = Math.max(1, cart[idx].qty-1);
+  if(action==='remove') cart.splice(idx,1);
+  updateCartUI();
+});
+clearCartBtn.addEventListener('click', ()=>{ cart = []; updateCartUI(); cartDrawer.style.display='none'; });
+
+checkoutBtn.addEventListener('click', ()=>{
+  if(cart.length===0){ alert('السلة فارغة'); return; }
+  openOrder();
+});
+
+function openOrder(){ orderModal.style.display='flex'; }
+closeOrderBtn.addEventListener('click', ()=>{ orderModal.style.display='none'; });
+
+orderForm.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const form = new FormData(orderForm);
+  const order = {
+    id: Date.now(),
+    customer: {
+      name: form.get('name'),
+      phone: form.get('phone'),
+      address: form.get('address'),
+      notes: form.get('notes')
+    },
+    items: cart,
+    total: cart.reduce((s,i)=>s+i.price*i.qty,0),
+    date: new Date().toISOString()
+  };
+  console.log('ORDER PLACED', order);
+  alert('تم استلام الطلب! شكرًا — سنعاود الاتصال للتأكيد.');
+  cart = []; updateCartUI();
+  orderModal.style.display='none';
+  orderForm.reset();
+});
+
+quickOrder.addEventListener('click', ()=>{
+  if(cart.length===0){ alert('أضف منتجات أولاً'); return; }
+  openOrder();
+});
+
+document.getElementById('contact-form').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  alert('تم إرسال رسالتك، شكرًا!');
+  e.target.reset();
+});
+  </script>
+</body>
+</html>
